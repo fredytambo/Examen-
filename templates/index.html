@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Listado de Citas{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>📅 Citas Médicas Programadas</h1>
+            <a href="{{ url_for('agendar') }}" class="btn btn-success">+ Agendar Nueva Cita</a>
+        </div>
+
+        {% if citas|length == 0 %}
+            <div class="alert alert-info text-center">
+                <h4>No hay citas programadas</h4>
+                <p>Haz clic en "Agendar Nueva Cita" para registrar una.</p>
+            </div>
+        {% else %}
+            <div class="row">
+                {% for cita in citas %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0">🐕 {{ cita['mascota'] }}</h5>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>🩺 Especie:</strong> {{ cita['especie'] }}</p>
+                            <p><strong>👤 Propietario:</strong> {{ cita['propietario'] }}</p>
+                            <p><strong>📅 Fecha:</strong> {{ cita['fecha'] }}</p>
+                        </div>
+                        <div class="card-footer bg-transparent d-flex justify-content-between">
+                            <a href="{{ url_for('editar', id=cita['id']) }}" class="btn btn-warning btn-sm">✏️ Editar</a>
+                            <a href="{{ url_for('cancelar', id=cita['id']) }}" class="btn btn-danger btn-sm" onclick="return confirm('¿Cancelar esta cita?')">🗑️ Cancelar</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

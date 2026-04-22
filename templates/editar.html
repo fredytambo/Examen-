@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Editar Cita{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-warning">
+                <h3 class="mb-0">✏️ Editar Cita</h3>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('editar', id=cita['id']) }}">
+                    <div class="mb-3">
+                        <label for="mascota" class="form-label">🐕 Nombre de la mascota</label>
+                        <input type="text" class="form-control" id="mascota" name="mascota" value="{{ cita['mascota'] }}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="propietario" class="form-label">👤 Nombre del propietario</label>
+                        <input type="text" class="form-control" id="propietario" name="propietario" value="{{ cita['propietario'] }}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="especie" class="form-label">🩺 Especie</label>
+                        <select class="form-select" id="especie" name="especie" required>
+                            <option value="Perro" {% if cita['especie'] == 'Perro' %}selected{% endif %}>🐕 Perro</option>
+                            <option value="Gato" {% if cita['especie'] == 'Gato' %}selected{% endif %}>🐈 Gato</option>
+                            <option value="Ave" {% if cita['especie'] == 'Ave' %}selected{% endif %}>🐦 Ave</option>
+                            <option value="Roedor" {% if cita['especie'] == 'Roedor' %}selected{% endif %}>🐹 Roedor</option>
+                            <option value="Reptil" {% if cita['especie'] == 'Reptil' %}selected{% endif %}>🦎 Reptil</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="fecha" class="form-label">📅 Fecha de la cita</label>
+                        <input type="datetime-local" class="form-control" id="fecha" name="fecha" value="{{ cita['fecha'] }}" required>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-warning">💾 Guardar Cambios</button>
+                        <a href="{{ url_for('index') }}" class="btn btn-secondary">↩️ Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
